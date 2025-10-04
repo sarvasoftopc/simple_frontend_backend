@@ -1,0 +1,19 @@
+### Load products (no auth required)
+GET http://localhost:8080/products
+Accept: text/html
+
+### Fetch from remote (requires Basic auth)
+POST http://localhost:8080/sync
+Authorization: Basic {{basicAuth}}
+Accept: text/html
+
+### Add a new product (requires Basic auth)
+POST http://localhost:8080/products
+Content-Type: application/x-www-form-urlencoded
+Authorization: Basic {{basicAuth}}
+
+title=Demo%20Product&vendor=ACME&price=19.99
+
+### Variables (IntelliJ HTTP Client envs)
+### In IntelliJ, define environment variable 'basicAuth' as base64 of username:password
+### Example for defaults admin:admin -> YWRtaW46YWRtaW4=

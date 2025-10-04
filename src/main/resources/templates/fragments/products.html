@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="table">
+    <table>
+        <thead>
+        <tr>
+            <th>#</th>
+            <th>Title</th>
+            <th>Vendor</th>
+            <th class="price">Price</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p,iter : ${products}">
+            <td th:text="${iter.index + 1}"></td>
+            <td th:text="${p.title}"></td>
+            <td th:text="${p.vendor}"></td>
+            <td class="price" th:text="${p.price}"></td>
+        </tr>
+        <tr th:if="${#lists.isEmpty(products)}">
+            <td colspan="4" class="muted">No products yet. Click Fetch to load from Famme or add manually.</td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
